@@ -31,19 +31,10 @@ class PullRequestRepositoryTest {
         val repository: PullRequestRepository = FakePullRequestRepository(expectedPullRequests)
 
         // When
-        val userName = "RoqueRueda"
-        val result = repository.getPullRequests(userName)
+        val result = repository.getPullRequests("roque-rueda")
 
         // Then
         assertTrue(result.isSuccess)
         assertEquals(expectedPullRequests, result.getOrNull())
-    }
-}
-
-// A fake implementation for testing purposes
-class FakePullRequestRepository(private val expected: List<PullRequest>) :
-    PullRequestRepository {
-    override suspend fun getPullRequests(user: String): Result<List<PullRequest>> {
-        return Result.success(expected)
     }
 }

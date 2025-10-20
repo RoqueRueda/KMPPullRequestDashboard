@@ -17,9 +17,9 @@ This plan outlines the necessary steps to create a Kotlin Multiplatform (KMP) de
 ## 2. Architecture (MVVM)
 
 - [ ] **Project Will Follow TDD** Write tests, execute them and see them fail, make the test pass.
-- [ ] **Define Models:** Create Kotlin `data class`es with `@Serializable` for `PullRequest` and `User` in `commonMain`.
+- [X] **Define Models:** Create Kotlin `data class`es with `@Serializable` for `PullRequest` and `User` in `commonMain`.
 - [ ] **Set up ViewModels:** Create a base ViewModel or individual ViewModels (e.g., `LoginViewModel`, `PrListViewModel`) in `commonMain`. Consider using a multiplatform ViewModel library for lifecycle management.
-- [ ] **Design Repositories:** Create a `GithubRepository` interface in `commonMain` and its implementation that will handle API calls, avoid using Impl suffix.
+- [X] **Design Repositories:** Create a `GithubRepository` interface in `commonMain` and its implementation that will handle API calls, avoid using Impl suffix.
 - [ ] **Structure UI:** Plan the Composable screens (`LoginScreen`, `DashboardScreen`) in `commonMain`.
 - [ ] **Plan Platform-Specific Code:**
     - [ ] Define `expect` declarations in `commonMain` for token storage (`TokenStorage`) and opening URLs (`openUrlInBrowser`).

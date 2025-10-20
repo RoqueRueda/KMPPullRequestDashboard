@@ -24,6 +24,9 @@ kotlin {
             implementation(libs.ktor.client.core)
             implementation(libs.ktor.client.content.negotiation)
             implementation(libs.ktor.serialization.kotlinx.json)
+            implementation(libs.moko.mvvm.core)
+            implementation(libs.moko.mvvm.flow)
+            implementation(libs.moko.mvvm.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
