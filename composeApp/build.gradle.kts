@@ -1,3 +1,6 @@
+@file:OptIn(ExperimentalComposeLibrary::class)
+
+import org.jetbrains.compose.ExperimentalComposeLibrary
 import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 
 plugins {
@@ -27,11 +30,18 @@ kotlin {
             implementation(libs.moko.mvvm.core)
             implementation(libs.moko.mvvm.flow)
             implementation(libs.moko.mvvm.compose)
+            implementation(libs.koin.core)
+            implementation(libs.koin.compose)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)
             implementation(libs.ktor.client.mock)
+            implementation(compose.uiTest)
+        }
+        jvmTest.dependencies {
+            implementation(compose.uiTest)
+            implementation(compose.desktop.uiTestJUnit4)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)

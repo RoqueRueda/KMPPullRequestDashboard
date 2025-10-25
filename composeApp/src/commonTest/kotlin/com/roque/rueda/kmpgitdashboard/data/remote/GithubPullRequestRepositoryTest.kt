@@ -25,7 +25,14 @@ class GithubPullRequestRepositoryTest {
     @Test
     fun `getPullRequests returns success with a list of pull requests`() = runTest {
         // Given
-        val repositories = listOf(Repository(1, "repo1", "roque-rueda/repo1"))
+        val repositories = listOf(
+            Repository(
+                id = 1,
+                name = "repo1",
+                fullName = "roque-rueda/repo1",
+                htmlUrl = "some-url"
+            )
+        )
         val expectedPullRequests = listOf(
             PullRequest(
                 id = 1,
@@ -40,21 +47,29 @@ class GithubPullRequestRepositoryTest {
             when (request.url.encodedPath) {
                 "/users/$dummyUser/repos" -> {
                     respond(
-                        content = ByteReadChannel(Json.encodeToString(repositories)),
+                        content = ByteReadChannel(text = Json.encodeToString(repositories)),
                         status = HttpStatusCode.OK,
-                        headers = headersOf(HttpHeaders.ContentType, "application/json")
+                        headers = headersOf(
+                            name = HttpHeaders.ContentType,
+                            value = "application/json"
+                        )
                     )
                 }
+
                 "/repos/roque-rueda/repo1/pulls" -> {
                     respond(
-                        content = ByteReadChannel(Json.encodeToString(expectedPullRequests)),
+                        content = ByteReadChannel(text = Json.encodeToString(expectedPullRequests)),
                         status = HttpStatusCode.OK,
-                        headers = headersOf(HttpHeaders.ContentType, "application/json")
+                        headers = headersOf(
+                            name = HttpHeaders.ContentType,
+                            value = "application/json"
+                        )
                     )
                 }
+
                 else -> {
                     respond(
-                        content = ByteReadChannel(""),
+                        content = ByteReadChannel(text = ""),
                         status = HttpStatusCode.NotFound
                     )
                 }
@@ -67,8 +82,8 @@ class GithubPullRequestRepositoryTest {
         val result = repository.getPullRequests(dummyUser)
 
         // Then
-        assertTrue(result.isSuccess)
-        assertEquals(expectedPullRequests, result.getOrNull())
+        assertTrue(actual = result.isSuccess)
+        assertEquals(expected = expectedPullRequests, actual = result.getOrNull())
     }
 
     @Test
@@ -76,7 +91,7 @@ class GithubPullRequestRepositoryTest {
         // Given
         val mockEngine = MockEngine { request ->
             respond(
-                content = ByteReadChannel(""),
+                content = ByteReadChannel(text = ""),
                 status = HttpStatusCode.InternalServerError
             )
         }
