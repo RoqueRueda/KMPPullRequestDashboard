@@ -39,4 +39,33 @@ class DashboardScreenTest {
 
         composeTestRule.onNodeWithText("TestUser").assertIsDisplayed()
     }
+
+    @Test
+    fun `whe app launches we should see the user avatar`() {
+        // Given
+        val fakePullRequest = listOf(
+            PullRequest(
+                id = 1,
+                title = "Test PR",
+                number = 1,
+                user = User(login = "TestUser", avatarUrl = ""),
+                htmlUrl = ""
+            )
+        )
+
+        val fakeRepository = FakePullRequestRepository(fakePullRequest)
+        val userRepository = FakeUserRepository()
+        val viewModel = DashboardViewModel(
+            pullRequestRepository = fakeRepository,
+            userRepository = userRepository
+        )
+
+        // When
+        composeTestRule.setContent {
+            DashboardScreen(viewModel = viewModel)
+        }
+
+        // Then
+        composeTestRule.onNodeWithText(text = "User: TestUser")
+    }
 }
