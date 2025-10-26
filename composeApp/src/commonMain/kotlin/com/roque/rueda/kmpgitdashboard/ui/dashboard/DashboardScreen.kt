@@ -25,7 +25,7 @@ fun DashboardScreen(viewModel: DashboardViewModel = koinInject()) {
     val state by viewModel.state.collectAsState()
 
     LaunchedEffect(Unit) {
-        viewModel.getPullRequests(user = userName)
+        viewModel.getPullRequests(login = userName)
     }
 
     when (val currentState = state) {

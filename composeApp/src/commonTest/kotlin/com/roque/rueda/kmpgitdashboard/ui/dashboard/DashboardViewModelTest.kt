@@ -3,6 +3,8 @@ package com.roque.rueda.kmpgitdashboard.ui.dashboard
 import com.roque.rueda.kmpgitdashboard.data.models.PullRequest
 import com.roque.rueda.kmpgitdashboard.data.models.User
 import com.roque.rueda.kmpgitdashboard.data.repository.FakePullRequestRepository
+import com.roque.rueda.kmpgitdashboard.data.repository.FakeUserRepository
+import com.roque.rueda.kmpgitdashboard.data.repository.UserRepository
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -42,25 +44,38 @@ class DashboardViewModelTest {
                 htmlUrl = "html_url1"
             )
         )
-        val repository = FakePullRequestRepository(expectedPullRequests)
-        val viewModel = DashboardViewModel(repository)
+
+        val expectedUser = User(
+            login = "RoqueRueda",
+            avatarUrl = ""
+        )
+
+        val prRepo = FakePullRequestRepository(expectedPullRequests)
+        val userRepo = FakeUserRepository()
+        val viewModel = DashboardViewModel(pullRequestRepository = prRepo, userRepository = userRepo)
 
         // When
-        viewModel.getPullRequests("roque-rueda")
+        viewModel.getPullRequests("RoqueRueda")
         testDispatcher.scheduler.advanceUntilIdle()
 
         // Then
         val currentState = viewModel.state.value
         assertTrue(currentState is DashboardState.Success)
         assertEquals(expectedPullRequests, currentState.pullRequests)
+        assertEquals(expected = expectedUser, actual = currentState.user)
     }
 
     @Test
     fun `getPullRequests updates state to Error when repository returns failure`() = runTest {
         // Given
         val errorMessage = "An error occurred"
-        val repository = FakePullRequestRepository(emptyList(), shouldFail = true, errorMessage = errorMessage)
-        val viewModel = DashboardViewModel(repository)
+        val repository = FakePullRequestRepository(
+            pullRequests = emptyList(),
+            shouldFail = true,
+            errorMessage = errorMessage
+        )
+        val userRepo = FakeUserRepository()
+        val viewModel = DashboardViewModel(pullRequestRepository = repository, userRepository = userRepo)
 
         // When
         viewModel.getPullRequests("roque-rueda")

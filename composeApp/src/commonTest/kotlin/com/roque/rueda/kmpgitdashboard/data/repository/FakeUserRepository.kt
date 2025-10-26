@@ -4,10 +4,12 @@ import com.roque.rueda.kmpgitdashboard.data.models.User
 
 class FakeUserRepository : UserRepository {
 
-    override fun getUser(userName: String): User =
-        User(
-            login = userName,
-            avatarUrl = "http://avatar.com"
+    override suspend fun getUser(userName: String): Result<User> =
+        Result.success(
+            value = User(
+                login = userName,
+                avatarUrl = ""
+            )
         )
 
 }
