@@ -34,7 +34,7 @@ class DashboardViewModel(
             } catch (e: Exception) {
                 _state.update {
                     DashboardState.Error(
-                        message = e.message ?: "An unknow error ocurred"
+                        message = e.message ?: "An unknow error happen."
                     )
                 }
             }
