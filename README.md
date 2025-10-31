@@ -2,6 +2,13 @@
 
 This is a Kotlin Multiplatform project for a desktop application that helps you manage your open GitHub Pull Requests.
 
+## Features
+
+*   Fetches and displays a list of your open Pull Requests from GitHub.
+*   Allows opening any Pull Request in your default web browser.
+*   Securely stores your GitHub Personal Access Token (PAT) locally.
+*   Built with Jetpack Compose for a modern, declarative UI.
+
 ## Setup
 
 Before running the application, you need to provide a GitHub Personal Access Token (PAT).
@@ -39,15 +46,11 @@ The project follows a **double-loop Test-Driven Development (TDD)** approach.
     *   Once the inner loop is complete (all unit tests pass), run the initial UI test again. It should now pass.
     *   Refactor the UI and related code if necessary.
 
-## Build and Run Desktop (JVM) Application
+## Build and Run
+
+### Running the application
 
 To build and run the development version of the desktop app, use the run configuration from the run widget in your IDE’s toolbar or run it directly from the terminal:
-
-To run tests in a continuos way
-
-``` shell
-    ./gradlew jvmTest --continuous
-```
 
 *   on macOS/Linux
     ```shell
@@ -57,3 +60,18 @@ To run tests in a continuos way
     ```shell
     .\gradlew.bat :composeApp:run
     ```
+
+### Running Tests
+
+To run the unit tests continuously on the JVM target:
+
+```shell
+./gradlew jvmTest --continuous
+```
+
+## Libraries Used
+
+*   [Jetpack Compose](https://www.jetbrains.com/lp/compose-multiplatform/) for the user interface.
+*   [Ktor](https://ktor.io/) for making HTTP requests to the GitHub API.
+*   [Kotlinx Coroutines](https://kotlinlang.org/docs/coroutines-overview.html) for managing background threads.
+*   [Kotlinx Serialization](https://kotlinlang.org/docs/serialization.html) for parsing JSON.
