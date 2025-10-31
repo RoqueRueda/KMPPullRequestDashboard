@@ -3,6 +3,7 @@ package com.roque.rueda.kmpgitdashboard.ui.dashboard
 import com.roque.rueda.kmpgitdashboard.data.repository.PullRequestRepository
 import com.roque.rueda.kmpgitdashboard.data.repository.UserRepository
 import dev.icerock.moko.mvvm.viewmodel.ViewModel
+import io.ktor.serialization.JsonConvertException
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -31,10 +32,18 @@ class DashboardViewModel(
                         pullRequests = prs.await().getOrThrow()
                     )
                 }
+            } catch (e: JsonConvertException) {
+                DashboardState.Error(
+                    title = e.javaClass.name,
+                    message = e.localizedMessage,
+                    stackTrace = e.stackTrace.toList()
+                )
             } catch (e: Exception) {
                 _state.update {
                     DashboardState.Error(
-                        message = e.message ?: "An unknow error happen."
+                        title = "",
+                        message = e.message ?: "An unknow error happen.",
+                        stackTrace = e.stackTrace.toList()
                     )
                 }
             }

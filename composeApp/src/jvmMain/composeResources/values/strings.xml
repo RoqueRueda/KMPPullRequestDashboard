@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <resources>
     <string name="app_name">Pull Request Dashboard</string>
+    <string name="error_title">Error: %1$s</string>
+    <string name="pr_title">Pull Request:</string>
+    <string name="pr_user">User:</string>
+    <string name="pr_url">Url:</string>
+    <string name="pr_list_title">Open PRs</string>
 </resources>

@@ -61,7 +61,6 @@ class DashboardScreenTest {
         }
 
         // Then
-        composeTestRule.onNodeWithText(text = "User: TestUser").assertIsDisplayed()
         composeTestRule.onNodeWithText(text = "Test PR").assertIsDisplayed()
         composeTestRule.onNodeWithText(text = "TestUser").assertIsDisplayed()
     }
