@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.sp
 import com.roque.rueda.kmpgitdashboard.data.models.PullRequest
 import com.roque.rueda.kmpgitdashboard.data.models.User
 import com.roque.rueda.kmpgitdashboard.ui.theme.KmpGitDashboardTheme
+import com.roque.rueda.kmpgitdashboard.util.openUrlInBrowser
 import org.jetbrains.compose.ui.tooling.preview.Preview
 
 @Composable
@@ -42,7 +43,7 @@ fun PullRequestList(prs: List<PullRequest>, modifier: Modifier) {
                 PullRequestItem(
                     pullRequest = prs,
                     modifier = Modifier.padding(16.dp)
-                )
+                ) { url -> openUrlInBrowser(url) }
             }
         }
 

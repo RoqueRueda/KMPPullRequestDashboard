@@ -1,10 +1,12 @@
 package com.roque.rueda.kmpgitdashboard.ui.dashboard
 
 import androidx.compose.desktop.ui.tooling.preview.Preview
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.onClick
 import androidx.compose.material.Divider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -26,9 +28,12 @@ expect fun prUserLabel(): String
 @Composable
 expect fun prUrlLabel(): String
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun PullRequestItem(pullRequest: PullRequest, modifier: Modifier) {
-    Column(modifier = modifier.background(color = MaterialTheme.colorScheme.background)) {
+fun PullRequestItem(pullRequest: PullRequest, modifier: Modifier, onClick: (url: String) -> Unit) {
+    Column(modifier = modifier.background(color = MaterialTheme.colorScheme.background).onClick {
+        onClick(pullRequest.htmlUrl)
+    }) {
         Row(modifier = Modifier.padding(8.dp)) {
             Text(
                 text = prTitleLabel(),
@@ -73,7 +78,6 @@ fun PullRequestItem(pullRequest: PullRequest, modifier: Modifier) {
                 color = MaterialTheme.colorScheme.primary
             )
         }
-
         Divider(color = MaterialTheme.colorScheme.primary)
     }
 }
@@ -96,7 +100,9 @@ private fun PullRequestItemPreview() {
         PullRequestItem(
             pullRequest = item,
             modifier = Modifier
-        )
+        ) { url ->
+
+        }
     }
 }
 
@@ -117,6 +123,8 @@ private fun PullRequestItemLightPreview() {
         PullRequestItem(
             pullRequest = item,
             modifier = Modifier
-        )
+        ) { url ->
+
+        }
     }
 }
