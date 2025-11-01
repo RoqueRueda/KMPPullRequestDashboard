@@ -2,6 +2,8 @@
 
 This is a Kotlin Multiplatform project for a desktop application that helps you manage your open GitHub Pull Requests.
 
+<img width="1512" height="510" alt="Captura de pantalla 2025-11-01 a la(s) 2 53 19 p m" src="https://github.com/user-attachments/assets/12a4f51b-f88b-441a-ab3f-ce0c34f98a93" />
+
 ## Features
 
 *   Fetches and displays a list of your open Pull Requests from GitHub.
